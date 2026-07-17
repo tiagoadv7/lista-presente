@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.name-script {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+#invite-overlay {
+  backdrop-filter: blur(4px);
+}
+
+#invite-overlay.is-open {
+  opacity: 0;
+  transform: scale(1.04) translateY(-10px);
+  pointer-events: none;
+}
+
+#main-content.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.envelope-stage {
+  position: relative;
+  width: min(90vw, 340px);
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 1.5rem;
+  background: #e2caa5;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 1.5rem;
+  background: #e2caa5;
+}
+
+.envelope-pocket.left {
+  clip-path: polygon(0 0, 50% 50%, 0 100%);
+  background: #b57b4d;
+}
+
+.envelope-pocket.right {
+  clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+  background: #cfa06e;
+}
+
+.envelope-pocket.bottom {
+  clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+  background: #d9b281;
+  box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.08);
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 1.5rem;
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  background: linear-gradient(160deg, #8b5e3c, #6f4a2e);
+  box-shadow: inset 0 -6px 8px rgba(0, 0, 0, 0.12);
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transition: transform 0.65s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+#invite-overlay.opening .envelope-flap {
+  transform: rotateX(160deg);
+}
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #a8663a, #8b5e3c);
+  color: #fdf1e2;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  animation: seal-pulse 2.4s ease-in-out infinite;
+}
+
+.envelope-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  z-index: 5;
+  transform: translateX(-50%);
+  color: #fdf1e2;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.3s ease;
+  animation: hint-bounce 1.8s ease-in-out infinite;
+}
+
+#invite-overlay.opening .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  animation: none;
+}
+
+#invite-overlay.opening .envelope-hint {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes seal-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes hint-bounce {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateX(-50%) translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.letter {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 76%;
+  z-index: 2;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotateX(75deg);
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.3s;
+}
+
+#invite-overlay.opening .letter {
+  transform: translateX(-50%) translateY(-58%) rotateX(0deg);
+}
+
+.letter-card {
+  width: 100%;
+  border-radius: 1.25rem;
+  background: #fffdf9;
+  border: 1px solid rgba(139, 94, 60, 0.2);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+#cart-modal {
+  backdrop-filter: blur(6px);
+}
+
+.message {
+  white-space: pre-wrap;
+}
